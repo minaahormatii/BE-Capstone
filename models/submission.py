@@ -22,7 +22,7 @@ class Submissions(db.Model):
 
     
 
-    def __init__(self, assessment_id, user_id, submitted_at=None, score=None, feedback=None, status=None):
+    def __init__(self, assessment_id, user_id, submitted_at=None, score=0.0, feedback=None, status=None):
         self.assessment_id = assessment_id
         self.user_id = user_id
         self.submitted_at = submitted_at
@@ -32,7 +32,7 @@ class Submissions(db.Model):
 
 
     def new_submission_obj():
-                return Submissions("", "", None, None, None, None)
+                return Submissions("", "", None, 0.0, None, None)
 
 
 class SubmissionsSchema(ma.Schema):
